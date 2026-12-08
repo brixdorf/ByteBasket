@@ -1,56 +1,110 @@
-# Welcome to your Expo app 👋
+# ByteBasket
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+ByteBasket is a mobile campus-essentials browsing app. Students can explore stationery, snacks, study gear, bottles, and room essentials. It is a browsing interface only, with no checkout or cart.
 
-## Get started
+Built with **Expo**, **React Native**, **TypeScript**, and **Expo Router**.
 
-1. Install dependencies
+**Key terms:**
 
-   ```bash
-   npm install
-   ```
+- **Expo** is a toolkit for building React Native apps.
+- **Expo Router** turns files in `src/app/` into screens.
+- **TypeScript** is JavaScript with type labels that catch mistakes early.
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Setup
 
 ```bash
-npm run reset-project
+pnpm install
+pnpm run android
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Requires Node 20 or newer, pnpm, and an Android emulator (set up in Android Studio).
 
-### Other setup steps
+## Navigation flow
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```
+Root Stack (src/app/_layout.tsx)
+├── (tabs)  →  Tab bar: Home, Explore  (src/app/(tabs)/)
+│             └── Home: search, category grid
+└── category/[id]  →  Opens on top of the tabs when a category is tapped
+                      ├── valid id:   product list (two columns)
+                      ├── empty:      "No products yet"
+                      └── invalid id: "Category not found"
+```
 
-## Learn more
+- **Stack** is a navigator where screens are pushed on top of each other, with a Back button.
+- **Dynamic route** `[id]` means one file handles every category. The `id` comes from the URL.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Folder structure
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```
+src/
+  app/
+    _layout.tsx            Root stack and theme
+    (tabs)/
+      _layout.tsx          Tab bar
+      index.tsx            Home screen
+      explore.tsx          Explore screen (template)
+    category/
+      [id].tsx             Category screen (products or not-found)
+  components/
+    CategoryCard.tsx       Tappable category tile
+    ProductCard.tsx        Product tile with ADD button
+    app-tabs.tsx           Tab bar setup
+  data/
+    categories.ts          Category type and mock list
+    products.ts            Product type and mock list
+docs/
+  screenshots/             App screenshots
+```
 
-## Join the community
+Files such as `animated-icon.tsx` and `themed-text.tsx` come from the Expo template and are not used by the app's own screens.
 
-Join our community of developers creating universal apps.
+## TypeScript models
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```ts
+// src/data/categories.ts
+type Category = {
+  id: string;
+  name: string;
+  image: string;
+};
+
+// src/data/products.ts
+type Product = {
+  id: string;
+  categoryId: string; // must match a Category.id
+  name: string;
+  price: number; // in rupees; the ₹ symbol is added in the UI
+  quantity: string;
+  image: string;
+};
+```
+
+- **Type** describes the shape an object must have.
+- `categoryId` links each product to its category.
+
+## Test scenarios
+
+| #   | Scenario              | Expected result                                                       |
+| --- | --------------------- | --------------------------------------------------------------------- |
+| 1   | Open the app          | Home shows header, search box, and category grid                      |
+| 2   | Type in search        | "Searching for: ..." appears                                          |
+| 3   | Type only spaces      | Preview stays hidden                                                  |
+| 4   | Tap Clear             | Search text and preview disappear                                     |
+| 5   | Tap a category        | Screen opens with that category's name and products                   |
+| 6   | Products per category | Each category shows only its own products                             |
+| 7   | Tap ADD               | Alert names the product; no cart is created                           |
+| 8   | Back button           | Returns to Home                                                       |
+| 9   | Switch tabs           | Home and Explore both work                                            |
+| 10  | Empty category        | "No products yet" appears (tested by temporarily filtering to none)   |
+| 11  | Invalid category id   | "Category not found" appears (tested by temporarily sending id `999`) |
+
+## Screenshots
+
+| Home                               | Category                                   | Empty category                                | Not found                                    |
+| ---------------------------------- | ------------------------------------------ | --------------------------------------------- | -------------------------------------------- |
+| ![Home](docs/screenshots/home.png) | ![Category](docs/screenshots/category.png) | ![Empty](docs/screenshots/empty_category.png) | ![Not found](docs/screenshots/not_found.png) |
+
+## Scope
+
+Not included, by design: login, backend or API calls, database, persistent storage, cart, checkout, and payments.
