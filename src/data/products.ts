@@ -10,7 +10,7 @@ export type Product = {
 export const products: Product[] = [
   {
     id: "p1",
-    categoryId: "stationery",
+    categoryId: "2",
     name: "A5 Ruled Notebook",
     price: 120,
     quantity: "1 pack of 3",
@@ -18,7 +18,7 @@ export const products: Product[] = [
   },
   {
     id: "p2",
-    categoryId: "stationery",
+    categoryId: "2",
     name: "Gel Pen Set",
     price: 180,
     quantity: "1 set of 5",
@@ -26,7 +26,7 @@ export const products: Product[] = [
   },
   {
     id: "p3",
-    categoryId: "snacks",
+    categoryId: "3",
     name: "Roasted Peanuts",
     price: 60,
     quantity: "200 g pouch",
@@ -34,7 +34,7 @@ export const products: Product[] = [
   },
   {
     id: "p4",
-    categoryId: "snacks",
+    categoryId: "3",
     name: "Granola Bars",
     price: 150,
     quantity: "6 bars",
@@ -42,7 +42,7 @@ export const products: Product[] = [
   },
   {
     id: "p5",
-    categoryId: "study-gear",
+    categoryId: "4",
     name: "Highlighter Pack",
     price: 110,
     quantity: "4 colours",
@@ -50,7 +50,7 @@ export const products: Product[] = [
   },
   {
     id: "p6",
-    categoryId: "study-gear",
+    categoryId: "4",
     name: "Scientific Calculator",
     price: 899,
     quantity: "1 unit",
@@ -58,7 +58,7 @@ export const products: Product[] = [
   },
   {
     id: "p7",
-    categoryId: "bottles",
+    categoryId: "5",
     name: "Steel Water Bottle",
     price: 499,
     quantity: "750 ml",
@@ -66,7 +66,7 @@ export const products: Product[] = [
   },
   {
     id: "p8",
-    categoryId: "bottles",
+    categoryId: "5",
     name: "Insulated Tumbler",
     price: 650,
     quantity: "500 ml",
@@ -74,7 +74,7 @@ export const products: Product[] = [
   },
   {
     id: "p9",
-    categoryId: "room-essentials",
+    categoryId: "6",
     name: "LED Desk Lamp",
     price: 730,
     quantity: "1 unit",
@@ -82,7 +82,7 @@ export const products: Product[] = [
   },
   {
     id: "p10",
-    categoryId: "room-essentials",
+    categoryId: "6",
     name: "Extension Board",
     price: 399,
     quantity: "4 sockets",
